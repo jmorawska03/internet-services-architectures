@@ -1,0 +1,24 @@
+<div class="container">
+    <h2>Departments List</h2>
+    <button routerLink="/departments/new">+ Add new department</button>
+
+    <hr>
+    <div *ngIf="departments.length === 0">
+       <p>No departments</p>
+    </div>
+
+    <ul class="parish-list">
+        <li *ngFor="let department of departments" class="department-item">
+            <span class="department-name">
+                <a [routerLink]="['/departments', department.id]"> {{department.name}}({{department.floor}})</a>
+            </span>
+            <div class="actions">
+                <button [routerLink]="['/departments', department.id, 'edit']">Edit</button>
+                <button (click)="deleteDepartments(department.id)" class="department-delete">Delete</button>
+            </div>
+           
+
+        </li>
+
+    </ul>
+</div>

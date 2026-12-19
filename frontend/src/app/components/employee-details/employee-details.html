@@ -1,0 +1,35 @@
+<div class="container" *ngIf="employee else loading">
+    <div class="card" style="padding: 20px; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 2px 4px rgba(251, 1, 114, 0.786);">
+        <h2>{{employee.name}} {{employee.surname}}</h2>
+
+        <div style="margin: 15px 0; line-height: 1.6;">
+            <p><strong>Salary: </strong>{{employee.salary}}</p>
+            <p><strong>Id: </strong><small>{{employee.id}}</small></p>
+
+            <hr>
+
+            <div *ngIf="employee.simplifiedDepartment">
+                <h3>Assigned department</h3>
+                <p><strong>Name: </strong>{{employee.simplifiedDepartment.name}}</p>
+                <p><strong>Id: </strong><small>{{employee.simplifiedDepartment.id}}</small></p>
+
+                <div style="margin-top: 10px;">
+                    <a style="color: blue; text-decoration: underline;" [routerLink]="['/departments', employee.simplifiedDepartment.id]">Go to this department</a>
+                </div>
+            </div>
+
+            <div *ngIf="!employee.simplifiedDepartment" style="color: rgb(6, 81, 27); font-style: italic;">
+                <p>No assigned departments</p>
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+            <button type="button" style="margin-right: 10px; padding: 8px 16px;" [routerLink]="['/departments', employee.simplifiedDepartment?.id, 'employees', employee.id, 'edit']">Edit</button>
+            <button style="padding: 8px 16px; background-color: #f0f0f0;" [routerLink]="['/departments']">Go back</button>
+        </div>
+    </div>
+</div>
+
+<ng-template #loading>
+    <p>Loading ...</p>
+</ng-template>

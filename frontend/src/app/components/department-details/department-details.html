@@ -1,0 +1,36 @@
+<div class="container" *ngIf = "department else loading">
+    <div class="card" style="margin-bottom: 20px; padding: 20px; border: 1px solid #3f1b44;">
+        <h2>Department: {{department.name}}</h2>
+        <p><strong>Floor: {{department.floor}}</strong></p>
+        <p><strong>Id: </strong><small>{{department.id}}</small></p>
+
+        <div class="menu">
+            <button type="button" routerLink="/departments">← Go back to the list</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3>Employees in the department</h3>
+    <div *ngIf="employees.length === 0">
+        <p>No employees</p>
+    </div>
+    <ul>
+        <li *ngFor="let employee of employees" style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #9e1477; padding: 5px;">
+            <span>
+                <strong>{{employee.name}} {{employee.surname}}</strong> (Salary: {{employee.salary}})
+            </span>
+            <div class="actions">
+                <button [routerLink]="['/departments', department.id, 'employees', employee.id]" style="margin-right: 5px;">Details</button>
+                <button [routerLink]="['/departments', department.id, 'employees', employee.id, 'edit']" style="margin-right: 5px;">Edit</button>
+                <button type="button" class="employee-delete" (click) = "deleteEmployees(employee.id)">Delete</button>
+            </div>
+        </li>
+        <button [routerLink]="['/departments', department.id, 'employees', 'new']" style="margin-right: 5px; margin-bottom: 20px;">New</button>
+
+    </ul>
+
+</div>
+<ng-template #loading>
+    <p>Loading ...</p>
+</ng-template>

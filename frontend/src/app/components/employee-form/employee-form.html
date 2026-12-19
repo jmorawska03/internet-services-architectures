@@ -1,0 +1,22 @@
+<div class="container" style="max-width: 500px; margin: 0 auto;">
+    <h2 *ngIf="isEditMode else newEmployee">Edit employee</h2>
+    <ng-template #newEmployee><h2>Add new employee</h2></ng-template>
+    <form (ngSubmit)="onSubmit()" #form="ngForm">
+        <div class = "form-group" style="margin-bottom: 10px;">
+            <label for="name">Employee name: </label>
+            <input type="text" id="name" name="name" required [(ngModel)]="employee.name">
+        </div>
+
+        <div class = "form-group" style="margin-bottom: 10px;">
+            <label for="surname">Employee surname: </label>
+            <input type="text" id="surname" name="surname" required [(ngModel)]="employee.surname">
+        </div>
+
+        <div class = "form-group" style="margin-bottom: 10px;">
+            <label for="salary">Employee salary: </label>
+            <input type="number" id="salary" name="salary" required [(ngModel)]="employee.salary">
+        </div>
+        <button type="submit" [disabled]="!form.valid" style="margin-right: 10px;">{{isEditMode ? 'Update' : 'Save'}}</button>
+        <button type="button" (click)="goBack()">Cancel</button>
+    </form>
+</div>
