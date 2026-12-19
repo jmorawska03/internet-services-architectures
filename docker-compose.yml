@@ -1,0 +1,119 @@
+services:
+    configuration-service:
+      build: ./configuration-service
+      ports:
+        - "8888:8888"
+      depends_on:
+        - discovery-service
+      networks:
+        - company-net
+
+    discovery-service:
+      build: ./discovery-service
+      ports:
+        - "8761:8761"
+      networks:
+        - company-net
+
+    department-db:
+        image: postgres:15-alpine
+        container_name: department-db
+        environment:
+            POSTGRES_DB: department_db
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: password
+        ports:
+            - "5432:5432"
+        volumes:
+          - department_db_data:/var/lib/postgresql/data
+        networks:
+            - company-net
+
+    employee-db:
+        image: postgres:15-alpine
+        container_name: employee-db
+        environment:
+            POSTGRES_DB: employee_db
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: password
+        ports:
+            - "5433:5432"
+        volumes:
+          - employee_db_data:/var/lib/postgresql/data
+        networks:
+            - company-net
+
+    department-service:
+        build: ./department-service
+        container_name: department-service
+        environment:
+            CONFIG_SERVER_URI: http://configuration-service:8888
+            SPRING_DATASOURCE_URL: jdbc:postgresql://department-db:5432/department_db
+            SPRING_DATASOURCE_USERNAME: postgres
+            SPRING_DATASOURCE_PASSWORD: password
+            EUREKA_URI: http://discovery-service:8761/eureka
+            EUREKA_INSTANCE_INSTANCE_ID: department-1
+        depends_on:
+            - department-db
+            - discovery-service
+            - configuration-service
+        restart: on-failure
+        networks:
+            - company-net
+
+    employee-service:
+        build: ./employee-service
+        deploy:
+            replicas: 2
+        environment:
+            CONFIG_SERVER_URI: http://configuration-service:8888
+            SPRING_DATASOURCE_URL: jdbc:postgresql://employee-db:5432/employee_db
+            SPRING_DATASOURCE_USERNAME: postgres
+            SPRING_DATASOURCE_PASSWORD: password
+            EUREKA_URI: http://discovery-service:8761/eureka
+        depends_on:
+            - employee-db
+            - discovery-service
+            - configuration-service
+        restart: on-failure
+        networks:
+            - company-net
+
+    gateway-service:
+        build: ./gateway-service
+        container_name: gateway-service
+        ports:
+            - "8080:8080"
+        environment:
+            CONFIG_SERVER_URI: http://configuration-service:8888
+            EUREKA_URI: http://discovery-service:8761/eureka
+            EUREKA_INSTANCE_INSTANCE_ID: gateway-1
+        depends_on:
+            - employee-service
+            - department-service
+            - configuration-service
+        restart: on-failure
+        networks:
+            - company-net
+    
+    frontend:
+        build: ./frontend
+        container_name: department-app
+        ports:
+            - "4200:80"
+        depends_on:
+            - gateway-service
+        networks:
+            - company-net
+
+
+volumes:
+  department_db_data:
+  employee_db_data:
+
+
+networks:
+    company-net:
+        driver: bridge
+
+        

@@ -1,0 +1,77 @@
+### === DEPARTMENTS ===
+### List all departments
+GET http://localhost:8080/api/departments
+Accept: application/json
+
+
+### Find department by id
+GET http://localhost:8080/api/departments/00001101-0000-1000-8000-00805F9B34FB
+Accept: application/json
+
+
+### Create the department
+POST http://localhost:8080/api/departments
+Content-Type: application/json
+
+{
+  "name": "OPERATIONS",
+  "floor": 3
+
+}
+
+
+### Update the department
+PUT http://localhost:8080/api/departments/00001101-0000-1000-8000-00805F9B34FB
+Content-Type: application/json
+
+{
+  "name": "IT",
+  "floor": 3
+
+}
+
+
+
+### === EMPLOYEES ===
+### Delete the employee
+DELETE http://localhost:8080/api/departments/00001101-0000-1000-8000-00805F9B34FB
+
+### List all employess; Content Negotiation, w jakim formacie klient chce odpowiedzi (wysyłany przez klienta)
+GET http://localhost:8080/api/employees
+Accept: application/json
+
+
+### List all employess in the department
+GET http://localhost:8080/api/departments/00001101-0000-1000-8000-00805F9B34FB/employees
+Accept: application/json
+
+
+### Find employee by id
+GET http://localhost:8080/api/employees/11111111-0000-1000-8000-00805F9B34FB
+Accept: application/json
+
+
+### Create the employee; Content-type klient chce wysłać JSON
+POST http://localhost:8080/api/departments/00001101-0000-1000-8000-00805F9B34FB/employees
+Content-Type: application/json
+
+{
+    "name": "Jan",
+    "surname": "Nowak",
+    "salary": 7000
+}
+
+
+### Update the employee
+PUT http://localhost:8080/api/departments/00002202-0000-1000-8000-00805F9B34FB/employees/11111111-0000-1000-8000-00805F9B34FB
+Content-Type: application/json
+
+{
+  "name": "Jan",
+  "surname": "Nowak",
+  "salary": 5000
+}
+
+
+### Delete the employee
+DELETE http://localhost:8080/api/employees/11111111-0000-1000-8000-00805F9B34FB
